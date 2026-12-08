@@ -1,0 +1,11 @@
+{
+  "item": "tacz:modern_kinetic_gun",
+  "gun_id": "tacz:m1911",
+  "count": 1,
+  "price": 0,
+  "tab": "shop_example:weapons",
+  "title": "M1911",
+  "description": "Unloaded weapon. Requires compatible ammunition.",
+  "case_color": "#B8A078",
+  "enabled": false
+}

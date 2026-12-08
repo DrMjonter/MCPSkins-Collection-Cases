@@ -1,0 +1,13 @@
+{
+  "item": "lrtactical:consumable",
+  "count": 1,
+  "tab": "medical_shop:medical",
+  "price": 100,
+  "title": "AI-2",
+  "case_color": "#C95B5B",
+  "components": {
+    "minecraft:custom_data": {
+      "ConsumableId": "lrtactical:ai2"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "item": "tacz:modern_kinetic_gun",
+  "gun_id": "tacz:deagle_golden",
+  "count": 1,
+  "price": 1024,
+  "tab": "shop_example:weapons",
+  "title": "Golden Deagle 357",
+  "description": "Unloaded weapon. Requires compatible ammunition.",
+  "case_color": "#B8A078",
+  "enabled": true
+}

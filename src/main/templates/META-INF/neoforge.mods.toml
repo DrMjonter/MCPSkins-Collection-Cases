@@ -1,0 +1,51 @@
+# Loader and license settings.
+modLoader="javafml"
+
+loaderVersion="${loader_version_range}"
+
+license="${mod_license}"
+
+# Mod details shown in the mod list.
+[[mods]]
+
+modId="${mod_id}"
+
+version="${mod_version}"
+
+displayName="${mod_name}"
+
+description='''
+Adds configurable skin cases, animated weapon reveals, and an Exchange Terminal shop for TACZ and MCPSkins.
+Supports datapack shop listings and optional Create Numismatics bank payments.
+'''
+
+[[mixins]]
+config="collectioncases.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+    
+[[dependencies.${mod_id}]]
+modId="mcpskins"
+type="required"
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="tacz"
+type="required"
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="BOTH"

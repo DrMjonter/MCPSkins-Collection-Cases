@@ -1,0 +1,11 @@
+{
+  "item": "tacz:modern_kinetic_gun",
+  "gun_id": "tacz:lonetrail",
+  "count": 1,
+  "price": 0,
+  "tab": "shop_example:weapons",
+  "title": ".30-06 Lonetrail Hand Cannon",
+  "description": "Unloaded weapon. Requires compatible ammunition.",
+  "case_color": "#B8A078",
+  "enabled": false
+}

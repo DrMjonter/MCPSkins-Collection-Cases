@@ -1,0 +1,67 @@
+{
+  "case_open": {
+    "sounds": [
+      "collectioncases:collection_case_open"
+    ]
+  },
+  "case_cycle": {
+    "sounds": [
+      "collectioncases:collection_case_cycle"
+    ]
+  },
+  "case_vanish": {
+    "sounds": [
+      "collectioncases:collection_case_vanish"
+    ]
+  },
+  "case_reveal_common": {
+    "sounds": [
+      "collectioncases:collection_case_reveal_common"
+    ]
+  },
+  "case_reveal_uncommon": {
+    "sounds": [
+      "collectioncases:collection_case_reveal_uncommon"
+    ]
+  },
+  "case_reveal_rare": {
+    "sounds": [
+      "collectioncases:collection_case_reveal_rare"
+    ]
+  },
+  "case_reveal_epic": {
+    "sounds": [
+      "collectioncases:collection_case_reveal_epic"
+    ]
+  },
+  "case_reveal_legendary": {
+    "sounds": [
+      "collectioncases:collection_case_reveal_legendary"
+    ]
+  },
+  "button_hover": {
+    "sounds": [
+      "collectioncases:ui/button_hover"
+    ]
+  },
+  "button_click_success": {
+    "sounds": [
+      "collectioncases:ui/button_click_success"
+    ]
+  },
+  "button_click_deny": {
+    "sounds": [
+      "collectioncases:ui/button_click_deny"
+    ]
+  },
+  "shop_open": {
+    "sounds": [
+      "collectioncases:ui/shop_open"
+    ]
+  },
+  "shop_close": {
+    "sounds": [
+      "collectioncases:ui/shop_close"
+    ]
+  }
+}

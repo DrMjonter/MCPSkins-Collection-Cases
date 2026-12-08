@@ -1,0 +1,14 @@
+{
+  "collection": "Gods & Monsters",
+  "description":"Myths, legends, and nightmares forged into steel. Inspired by gods and creatures from cultures across the world, this collection ranges from ancient divinity to monstrous power.",
+
+  "case_color": "#17c8c5",
+  
+  "rarity_weights": {
+	"common": 55,
+	"uncommon": 27,
+	"rare": 12,
+	"epic": 5,
+	"legendary": 1
+  }
+}

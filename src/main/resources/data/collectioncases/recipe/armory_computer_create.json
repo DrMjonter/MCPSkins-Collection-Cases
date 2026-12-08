@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IDI",
+    "IEI",
+    "IPI"
+  ],
+  "key": {
+    "I": { "item": "create:industrial_iron_block" },
+    "D": { "item": "create:display_board" },
+    "E": { "item": "create:electron_tube" },
+    "P": { "item": "create:precision_mechanism" }
+  },
+  "result": { "id": "collectioncases:armory_computer", "count": 1 }
+}

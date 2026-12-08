@@ -1,0 +1,17 @@
+{
+  "collection": "Prismavision",
+  
+  "title": "Prismavision Collection",
+  "description": "A retro-tech weapon skin collection inspired by VHS, arcades, early internet culture, Y2K graphics, and digital nostalgia.",
+
+  "case_color": "#8f499E",
+
+  
+  "rarity_weights": {
+	"common": 55,
+	"uncommon": 27,
+	"rare": 12,
+	"epic": 5,
+	"legendary": 1
+  }
+}

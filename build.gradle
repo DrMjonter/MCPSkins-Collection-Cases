@@ -1,0 +1,190 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.146'
+    id 'idea'
+    id 'eclipse'
+}
+
+// Use the smaller Gradle binary distribution.
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+// Include generated resources in the mod jar.
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+
+    exclude("**/*_old.json") // Keep model backups out of the jar.
+    exclude("**/*.bbmodel") // Keep Blockbench project files out of the jar.
+    exclude("src/generated/**/.cache") // Skip the data generator cache.
+}
+
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+
+        content {
+            includeModule("maven.modrinth", "OypNE65K")
+        }
+    }
+
+    maven {
+        name = "CurseMaven"
+        url = "https://www.cursemaven.com"
+
+        content {
+            includeGroup("curse.maven")
+        }
+    }
+}
+
+base {
+    archivesName = mod_id
+}
+
+// Minecraft 1.21.1 runs on Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.sourceCompatibility = JavaVersion.VERSION_21
+java.targetCompatibility = JavaVersion.VERSION_21
+
+eclipse.jdt {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    // Development launch profiles.
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        // Run registered game tests and exit; this needs at least one test.
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        // Share logging settings across the launch profiles.
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    // Connect this source set to the mod.
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// Keep local runtime dependencies out of the published dependency list.
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+// Compile against MCPSkins and TACZ.
+dependencies {
+
+    implementation files("libs/mcpskins-1.2.0-neoforge-1.21.1.jar")
+    implementation files("run/mods/tacz-neoforge-1.21.1-1.2.0-hotfix.jar")
+}
+
+// Fill the mod metadata template from Gradle properties.
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+// Package the generated mod metadata.
+sourceSets.main.resources.srcDir generateModMetadata
+// Refresh mod metadata during IDE sync.
+neoForge.ideSyncTask generateModMetadata
+
+// Publish artifacts to the local repo folder.
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+   	maven {
+            url "file://${project.projectDir}/repo"
+   }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8' // Compile source files as UTF-8.
+}
+
+// Download dependency sources and documentation for IntelliJ.
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+sourceSets {
+    shopChecks {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+// Check shop data loading and packet round trips without launching a game.
+var verifyShopData = tasks.register('verifyShopData', JavaExec) {
+    dependsOn tasks.named('shopChecksClasses')
+    classpath = sourceSets.shopChecks.runtimeClasspath
+    mainClass = 'com.notmjonter.collectioncases.shop.ShopDataChecks'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    workingDir = layout.buildDirectory.get().asFile
+}
+tasks.named('check') {
+    dependsOn verifyShopData
+}

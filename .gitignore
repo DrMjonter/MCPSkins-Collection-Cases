@@ -1,0 +1,59 @@
+# Gradle files.
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+# IntelliJ IDEA files.
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+# Eclipse files.
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+# VS Code files.
+.vscode/
+
+# Mac OS files.
+.DS_Store
+
+# Minecraft Modding files.
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+# Local workspace and agent state.
+.metadata/
+.agents/
+.codex/
+.claude/
+.aws/
+AGENTS.md
+CLAUDE.md
+
+# Local dependencies and model backups.
+libs/*.jar
+**/*_old.json
+*.bak
+
+# Local secrets.
+.env
+.env.*
+!.env.example

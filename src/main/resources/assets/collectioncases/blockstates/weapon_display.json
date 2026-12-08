@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,second=false": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 0
+    },
+    "facing=north,second=true": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 0
+    },
+    "facing=east,second=false": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 90
+    },
+    "facing=east,second=true": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 90
+    },
+    "facing=south,second=false": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 180
+    },
+    "facing=south,second=true": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 180
+    },
+    "facing=west,second=false": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 270
+    },
+    "facing=west,second=true": {
+      "model": "collectioncases:block/weapon_display",
+      "y": 270
+    }
+  }
+}

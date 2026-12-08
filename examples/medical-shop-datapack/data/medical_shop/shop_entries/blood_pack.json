@@ -1,0 +1,13 @@
+{
+  "item": "lrtactical:consumable",
+  "count": 1,
+  "tab": "medical_shop:medical",
+  "price": 100,
+  "title": "Blood Pack",
+  "case_color": "#C95B5B",
+  "components": {
+    "minecraft:custom_data": {
+      "ConsumableId": "lrtactical:blood_pack"
+    }
+  }
+}

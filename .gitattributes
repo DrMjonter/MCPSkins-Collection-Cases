@@ -1,0 +1,3 @@
+# Keep generated files on LF to avoid line-ending diffs.
+src/generated/**/.cache/* text eol=lf
+src/generated/**/*.json text eol=lf

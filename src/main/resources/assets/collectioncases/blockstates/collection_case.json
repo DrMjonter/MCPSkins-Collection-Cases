@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "collectioncases:block/collection_case_empty"
+    },
+    "facing=east": {
+      "model": "collectioncases:block/collection_case_empty"
+    },
+    "facing=south": {
+      "model": "collectioncases:block/collection_case_empty"
+    },
+    "facing=west": {
+      "model": "collectioncases:block/collection_case_empty"
+    }
+  }
+}
